@@ -25,8 +25,9 @@ export const Route=createRootRouteWithContext<{queryClient:QueryClient}>()({
   links:[{rel:'stylesheet',href:appCss},{rel:'icon',href:appMeta.favicon_url||'/favicon.svg'},{rel:'manifest',href:'/site.webmanifest'},{rel:'apple-touch-icon',href:'/apple-touch-icon.png'}]
  }),
  shellComponent:RootShell,component:RootComponent,
- notFoundComponent:()=> <div className="ica-notfound"><h1>404</h1><p>This ICA page is not available.</p><a href="/">Return to ICA homepage ↗</a></div>,
- errorComponent:({error,reset})=>{const router=useRouter();useEffect(()=>{reportHiggsfieldError(error,{boundary:'ica_root'})},[error]);return <div className="ica-notfound"><h1>Unable to load</h1><p>There was an issue loading this page.</p><button onClick={()=>{router.invalidate();reset()}}>Try again</button></div>}
+ notFoundComponent:RootNotFound,
+ errorComponent:({error,reset})=>{const router=useRouter();const location=useLocation();const lang=languageFromHref(location.href);const copy=rootMessages[lang];useEffect(()=>{reportHiggsfieldError(error,{boundary:'ica_root'})},[error]);return <div className="ica-notfound"><h1>{copy.error}</h1><p>{copy.detail}</p><button onClick={()=>{router.invalidate();reset()}}>{copy.retry}</button></div>}
+
 })
 function RootShell({children}:{children:ReactNode}){const location=useLocation();const lang=languageFromHref(location.href);return <html lang={lang} dir={rtlLanguage(lang)?'rtl':'ltr'}><head><HeadContent/></head><body>{children}<Scripts/></body></html>}
 function RootComponent(){
@@ -34,3 +35,11 @@ function RootComponent(){
  useEffect(()=>{if(!__HF_DESIGN_INSPECTOR__)return;void import('../module/design-inspector/runtime').then(({installHiggsfieldDesignInspector})=>installHiggsfieldDesignInspector()).catch(e=>reportHiggsfieldError(e instanceof Error?e:new Error('ICA inspector unavailable'),{boundary:'ica_inspector'}))},[])
  return <QueryClientProvider client={queryClient}><Outlet/></QueryClientProvider>
 }
+
+const rootMessages={
+ en:{missing:'This ICA page is not available.',home:'Return to ICA homepage',error:'Unable to load',detail:'There was an issue loading this page.',retry:'Try again'},
+ ar:{missing:'هذه الصفحة غير متاحة.',home:'العودة إلى الصفحة الرئيسية',error:'تعذر التحميل',detail:'حدث خطأ أثناء تحميل الصفحة.',retry:'حاول مرة أخرى'},
+ ckb:{missing:'ئەم پەڕەیە بەردەست نییە.',home:'گەڕانەوە بۆ پەڕەی سەرەکی',error:'بارکردن سەرکەوتوو نەبوو',detail:'هەڵەیەک لە کاتی بارکردنی ئەم پەڕەیەدا ڕوویدا.',retry:'دووبارە هەوڵ بدەرەوە'},
+ zh:{missing:'此页面不可用。',home:'返回首页',error:'无法加载',detail:'加载此页面时出现问题。',retry:'重试'}
+}
+function RootNotFound(){const location=useLocation();const lang=languageFromHref(location.href);const copy=rootMessages[lang];return <div className="ica-notfound"><h1>404</h1><p>{copy.missing}</p><a href={lang==='en'?'/':'/?lang='+lang}>{copy.home}</a></div>}
