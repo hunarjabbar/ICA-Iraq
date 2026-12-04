@@ -73,7 +73,7 @@ export function PortalLead({articles,wire}:{articles:ICAArticle[];wire:WireItem[
   {picks.length? <div className="ica-intl-hero-grid">
    <WireHeadline story={picks[0]} variation="lead"/>
    <div className="ica-intl-hero-secondary">{picks.slice(1,3).map(x=><WireHeadline story={x} key={x.id}/>)}</div>
-   <aside className="ica-intl-hero-side"><div className="ica-intl-side-title"><span>{L('newsList')}</span><a href={path('/desk/latest')}>{L('allLatest')} ↗</a></div><div className="ica-news-preview-viewport" aria-label={L('newsList')}><div className="ica-news-preview-track">{stories.slice(1,9).map((s,i)=><WireHeadline key={s.id} story={s} variation="compact" number={i+1}/>)}{stories.length>2&&stories.slice(1,9).map((s,i)=><div key={`repeat-${s.id}`} aria-hidden="true"><WireHeadline story={s} variation="compact" number={i+1}/></div>)}</div></div><div className="ica-intl-hero-source-note">{L('sourceNote')}</div></aside>
+   <aside className="ica-intl-hero-side"><div className="ica-intl-side-title"><span>{L('newsList')}</span><a href={path('/desk/latest')}>{L('allLatest')} ↗</a></div><div className="ica-news-preview-viewport" aria-label={L('newsList')}><div className="ica-news-preview-track">{stories.slice(1,9).map((s,i)=><WireHeadline key={s.id} story={s} variation="compact" number={i+1}/>)}{stories.length>2&&stories.slice(1,9).map((s,i)=><div key={`repeat-${s.id}`} aria-hidden="true" inert><WireHeadline story={s} variation="compact" number={i+1}/></div>)}</div></div><div className="ica-intl-hero-source-note">{L('sourceNote')}</div></aside>
   </div> : <div className="ica-intl-empty"><div><strong>{L('connecting')}</strong><p>{L('connectingDetails')}</p></div><a href={path('/desk/latest')}>{L('viewWire')} ↗</a></div>}
  </section>
 }
