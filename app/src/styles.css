@@ -1003,3 +1003,27 @@ html:has(.ica-site){color-scheme:light}
  .ica-desk-filter-header>button{width:100%;white-space:normal}
  .ica-intl-market-resources{grid-template-columns:1fr}
 }
+
+/* ICA International editorial UX assurance — responsive, accessible, motion-safe. */
+:root{--ica-accent:#E3001B}
+html{scroll-padding-top:5rem}
+body{font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--ica-accent);outline-offset:3px;border-radius:4px}
+.ica-content,.ica-page-content{min-width:0}
+.ica-content :is(h1,h2,h3),.ica-page-content :is(h1,h2,h3){text-wrap:balance}
+.ica-content :is(img,video),.ica-page-content :is(img,video){max-width:100%;height:auto}
+.ica-feature-strip{overflow-wrap:anywhere}
+.ica-newsroom-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+.ica-newsroom-top article{min-width:0;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.ica-newsroom-top article:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(30,15,18,.08)}
+.ica-film-intro,.ica-culture-spotlight,.ica-video-stage{overflow:hidden}
+.ica-film-cta,.ica-culture-description a,.ica-video-stage a{min-height:44px;display:inline-flex;align-items:center;gap:.55rem}
+[dir=rtl] .ica-content,[dir=rtl] .ica-page-content{text-align:inherit}
+[dir=rtl] .ica-newsroom-top{direction:rtl}
+@media(max-width:900px){.ica-newsroom-top{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .ica-newsroom-top{grid-template-columns:minmax(0,1fr)}
+ .ica-content,.ica-page-content{padding-inline:clamp(16px,4vw,24px)}
+ .ica-film-cta,.ica-culture-description a,.ica-video-stage a{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
