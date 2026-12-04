@@ -1027,3 +1027,54 @@ body :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px so
  .ica-film-cta,.ica-culture-description a,.ica-video-stage a{width:100%;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ICA editorial refresh: stronger identity, compact navigation and a motion-safe live preview rail. */
+.ica-header{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.96);backdrop-filter:saturate(150%) blur(16px);box-shadow:0 8px 24px rgba(36,17,25,.045)}
+.ica-topline{background:#241018;color:#fff0f2;min-height:29px;height:auto;padding-block:7px;font-size:9px;letter-spacing:.16em}
+.ica-nav{min-height:78px;height:auto;padding:10px clamp(16px,3vw,42px);max-width:1500px;gap:clamp(12px,2vw,30px)}
+.ica-brand{min-width:0;gap:12px}
+.ica-symbol{width:52px;height:52px;flex:0 0 52px;background:var(--ica-red);clip-path:polygon(0 0,100% 0,100% 82%,82% 100%,0 100%);box-shadow:5px 5px 0 rgba(227,0,27,.12)}
+.ica-symbol b{font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:950;letter-spacing:-.105em}
+.ica-symbol i{right:7px;bottom:7px;width:22px;height:3px;transform:rotate(-42deg)}
+.ica-brand-name strong{font-size:14px;line-height:1.05;letter-spacing:.055em}
+.ica-brand-name small{font-size:9px;letter-spacing:.02em}
+.ica-nav-links{gap:clamp(8px,1.25vw,19px)}
+.ica-nav-links a{font-size:11px;font-weight:800;white-space:nowrap}
+.ica-nav-actions{gap:10px}
+.ica-language select{min-height:40px;padding:0 5px}
+.ica-nav-contact{min-height:42px;display:inline-flex;align-items:center;justify-content:center;padding:0 17px;background:var(--ica-red);font-size:11px;font-weight:850;box-shadow:0 5px 14px rgba(227,0,27,.15);transition:transform .2s ease,box-shadow .2s ease}
+.ica-nav-contact:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(227,0,27,.2)}
+.ica-header-topicline{min-height:37px;padding:7px clamp(16px,3vw,42px);background:#fff;border-top:1px solid #f3ecec}
+.ica-header-topicline>span{font-size:9px;letter-spacing:.12em;font-weight:900;color:var(--ica-red)}
+.ica-header-topicline>div{gap:clamp(12px,1.7vw,25px)}
+.ica-header-topicline a{font-size:10px;font-weight:750;white-space:nowrap}
+.ica-intl-hero-grid{align-items:stretch}
+.ica-intl-hero-side{min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.ica-news-preview-viewport{position:relative;min-height:0;max-height:clamp(360px,43vw,570px);overflow:hidden;mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 94%,transparent 100%)}
+.ica-news-preview-track{display:flex;flex-direction:column;animation:ica-news-preview-scroll 34s linear infinite;will-change:transform}
+.ica-news-preview-track:hover,.ica-news-preview-track:focus-within{animation-play-state:paused}
+.ica-news-preview-track>.ica-wire-story,.ica-news-preview-track>div{flex:0 0 auto}
+.ica-news-preview-track .ica-wire-story{border-bottom:1px solid var(--ica-line)}
+.ica-news-preview-track .ica-wire-story a{display:block;padding:5px 0}
+.ica-news-preview-track .ica-wire-story h3{font-size:clamp(15px,1.25vw,18px);line-height:1.35;margin:7px 0}
+.ica-news-preview-track .ica-wire-story-foot{font-size:9px}
+@keyframes ica-news-preview-scroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.ica-news-preview-viewport:focus-within{overflow-y:auto;mask-image:none}
+.ica-news-preview-viewport:focus-within .ica-news-preview-track{animation-play-state:paused}
+@media(max-width:1180px){.ica-nav{min-height:70px}.ica-brand{min-width:0}.ica-header-topicline{display:none}}
+@media(max-width:700px){
+ .ica-topline{padding-inline:14px;font-size:8px;letter-spacing:.1em}
+ .ica-nav{min-height:66px;padding:8px 16px;gap:8px}
+ .ica-symbol{width:43px;height:43px;flex-basis:43px}
+ .ica-symbol b{font-size:15px}
+ .ica-brand{gap:8px}
+ .ica-brand-name strong{font-size:11px}
+ .ica-brand-name small{font-size:8px}
+ .ica-nav-actions{gap:5px}
+ .ica-nav-contact{min-height:38px;padding:0 11px;font-size:10px}
+ .ica-news-preview-viewport{max-height:390px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ica-news-preview-track{animation:none;transform:none}
+ .ica-news-preview-viewport{max-height:none;overflow-y:auto;mask-image:none}
+}
