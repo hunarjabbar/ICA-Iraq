@@ -17,7 +17,7 @@ export function TopicCard({item,numbered=false}:{item:ICATopic;numbered?:boolean
    <span className="ica-topic-card-desk">{atlasCategory(lang,item.category)}</span>
    <h3 lang="en" dir="auto"><a href={path('/topics/'+item.slug)}>{item.title}</a></h3>
    <p lang="en" dir="auto">{item.summary}</p>
-   <div className="ica-topic-card-bottom"><span>{item.publisher}</span><a href={path('/topics/'+item.slug)} aria-label={c.read+': '+item.title}>{c.read} <span aria-hidden="true">↗</span></a></div>
+   <div className="ica-topic-card-bottom"><span>{item.publisher}</span><a href={path('/topics/'+item.slug)} aria-label={c.read+': '+item.title}>{c.read} <NavRay/></a></div>
  </article>
 }
 export function TopicsHomePreview(){
@@ -26,7 +26,7 @@ export function TopicsHomePreview(){
  return <section className="ica-topics-home" aria-labelledby="ica-topic-home-heading">
   <div className="ica-topics-home-title">
    <div><span className="ica-topics-home-eyebrow">{extra.homeEyebrow}</span><h2 id="ica-topic-home-heading">{c.title}</h2><p>{extra.homeIntro}</p></div>
-   <a href={path('/topics')} className="ica-topics-home-link">{c.read} · {topics.length} <span aria-hidden="true">↗</span></a>
+   <a href={path('/topics')} className="ica-topics-home-link">{c.read} · {topics.length} <NavRay/></a>
   </div>
   <div className="ica-topics-home-grid">{chosen.map(x=><TopicCard key={x.slug} item={x}/>)}</div>
   <p className="ica-topics-home-notice">{c.disclaimer}</p>
@@ -49,7 +49,7 @@ export function TopicsIndex(){
    <div className="ica-topic-stats" aria-label={c.categories}><div><strong>{topics.length}</strong><span>{c.topic}</span></div><div><strong>{topicCategories.length}</strong><span>{c.categories}</span></div><div><strong>{new Set(topics.map(t=>t.sourceUrl)).size}</strong><span>{c.sources}</span></div><div><strong>2026</strong><span>{c.updated}</span></div></div>
    <p className="ica-research-disclaimer"><span aria-hidden="true">i</span>{c.disclaimer}</p>
    <div className="ica-topic-workbench">
-    <div className="ica-topic-workbench-heading"><h2>{c.categories}</h2><button className="ica-topic-random" type="button" onClick={exploreRandom}>{c.surprise}<span aria-hidden="true">↗</span></button></div>
+    <div className="ica-topic-workbench-heading"><h2>{c.categories}</h2><button className="ica-topic-random" type="button" onClick={exploreRandom}>{c.surprise}<NavRay/></button></div>
     <div className="ica-topic-search-row"><label><span className="sr-only">{c.search}</span><input type="search" value={search} onChange={e=>{setSearch(e.target.value);setCount(18)}} placeholder={c.search}/></label>
     <label><span className="sr-only">{c.filter}</span><select value={desk} onChange={e=>{setDesk(e.target.value);setCount(18)}}><option value="all">{c.all}</option>{topicCategories.map(x=><option key={x.name} value={x.name}>{atlasCategory(lang,x.name)}</option>)}</select></label></div>
     <div className="ica-topic-desk-filter" aria-label={c.filter}><button type="button" aria-pressed={desk==='all'} onClick={()=>{setDesk('all');setCount(18)}}>{c.all}<span>{topics.length}</span></button>{topicCategories.map(x=><button key={x.name} type="button" aria-pressed={desk===x.name} onClick={()=>{setDesk(x.name);setCount(18)}}>{atlasCategory(lang,x.name)}<span>{x.count}</span></button>)}</div>
@@ -64,15 +64,15 @@ export function TopicsIndex(){
 export function TopicDetail({slug}:{slug:string}){
  const {path,lang}=useICA(),c=useCopy(),extra=atlasExtra[lang]
  const item=findTopic(slug)
- if(!item)return <Shell><main className="ica-article-notfound"><h1>{extra.notFound}</h1><p>{extra.notFoundDesc}</p><a href={path('/topics')}>{c.back} ↗</a></main></Shell>
+ if(!item)return <Shell><main className="ica-article-notfound"><h1>{extra.notFound}</h1><p>{extra.notFoundDesc}</p><a href={path('/topics')}>{c.back} <NavRay/></a></main></Shell>
  const related=topics.filter(x=>x.category===item.category&&x.slug!==item.slug).slice(0,3)
  const href=path('/contact')+(path('/contact').includes('?')?'&':'?')+'subject='+encodeURIComponent(item.title)
  return <Shell><main className="ica-topic-detail">
-  <div className="ica-topic-crumb"><a href={path('/topics')}>← {c.back}</a><span>{atlasCategory(lang,item.category)}</span></div>
+  <div className="ica-topic-crumb"><a href={path('/topics')}><NavBack/> {c.back}</a><span>{atlasCategory(lang,item.category)}</span></div>
   <div className="ica-topic-detail-hero"><span className="ica-topic-detail-status">{c.status} / {item.id}</span><h1 lang="en" dir="auto">{item.title}</h1><p lang="en" dir="auto">{item.summary}</p><p className="ica-translation-note">{extra.originalLanguage}</p><div><span>{atlasCategory(lang,item.category)}</span><span>{c.updated}: {researchReviewedOn}</span></div></div>
-  <div className="ica-topic-detail-body"><article><h2>{extra.reportingPrompt}</h2><p lang="en" dir="auto">{item.summary}</p><ol>{extra.verifySteps.map((step,i)=><li key={i}>{step}</li>)}</ol><div className="ica-topic-detail-editorial"><strong>{extra.editorialStatus}</strong><p>{extra.editorialCaution}</p></div><a className="ica-topic-pitch" href={href}>{c.pitch}<span aria-hidden="true">↗</span></a></article>
-   <aside className="ica-topic-source"><span>{extra.readSource}</span><h3>{c.source}</h3><strong>{item.sourceName}</strong><p>{item.publisher}</p><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{extra.readSource} <span aria-hidden="true">↗</span></a><small>{extra.sourceDetail}</small></aside>
+  <div className="ica-topic-detail-body"><article><h2>{extra.reportingPrompt}</h2><p lang="en" dir="auto">{item.summary}</p><ol>{extra.verifySteps.map((step,i)=><li key={i}>{step}</li>)}</ol><div className="ica-topic-detail-editorial"><strong>{extra.editorialStatus}</strong><p>{extra.editorialCaution}</p></div><a className="ica-topic-pitch" href={href}>{c.pitch}<NavRay/></a></article>
+   <aside className="ica-topic-source"><span>{extra.readSource}</span><h3>{c.source}</h3><strong>{item.sourceName}</strong><p>{item.publisher}</p><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{extra.readSource} <NavRay/></a><small>{extra.sourceDetail}</small></aside>
   </div>
-  <section className="ica-topic-related"><div><h2>{c.related}</h2><a href={path('/topics')}>{c.back} ↗</a></div><div className="ica-topic-directory-grid">{related.map(x=><TopicCard key={x.slug} item={x}/>)}</div></section>
+  <section className="ica-topic-related"><div><h2>{c.related}</h2><a href={path('/topics')}>{c.back} <NavRay/></a></div><div className="ica-topic-directory-grid">{related.map(x=><TopicCard key={x.slug} item={x}/>)}</div></section>
  </main></Shell>
 }
