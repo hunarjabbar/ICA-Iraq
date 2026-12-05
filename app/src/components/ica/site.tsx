@@ -1,4 +1,5 @@
 import {useLocation} from '@tanstack/react-router'
+import {ArrowLeft,ArrowRight,ArrowUpRight,Menu,Play,X} from 'lucide-react'
 import {useState,useEffect,type FormEvent,type ReactNode} from 'react'
 import type {ICAArticle,ICAMedia} from '../../lib/ica.server'
 import {ICA_DESKS} from '../../lib/ica-desks'
@@ -25,6 +26,9 @@ export function useICA(){
  }
  return {lang,t:labels[lang],L:getI18n(lang),rtl:rtlLanguage(lang),path}
 }
+export function NavRay(){return <ArrowUpRight className="ica-nav-glyph" aria-hidden="true" size={14} strokeWidth={1.9}/>}
+export function NavNext(){return <ArrowRight className="ica-nav-glyph" aria-hidden="true" size={14} strokeWidth={1.9}/>}
+export function NavBack(){return <ArrowLeft className="ica-nav-glyph" aria-hidden="true" size={14} strokeWidth={1.9}/>}
 export function Brand({inverse=false}:{inverse?:boolean}){
  const {path}=useICA()
  return <a className={'ica-brand '+(inverse?'ica-brand-inverse':'')} href={path('/')} aria-label="Iraqi-Chinese Agency home">
@@ -52,7 +56,7 @@ export function Header(){
 }
 function MobileNavigation({items,rtl,path,close,browse,contact}:{items:string[][];rtl:boolean;path:(p:string)=>string;close:string;browse:string;contact:string}){
  const [open,setOpen]=useState(false)
- return <div className="ica-mobile-nav"><button type="button" aria-expanded={open} aria-controls="ica-mobile-drawer" onClick={()=>setOpen(!open)}>{open?close:browse} <span aria-hidden="true">{open?'×':'☰'}</span></button>{open&&<nav id="ica-mobile-drawer" dir={rtl?'rtl':'ltr'} aria-label="Mobile navigation">{items.map(([url,name])=><a href={path(url)} key={url}>{name}</a>)}<a href={path('/contact')}>{contact}</a></nav>}</div>
+ return <div className="ica-mobile-nav"><button type="button" aria-expanded={open} aria-controls="ica-mobile-drawer" onClick={()=>setOpen(!open)}>{open?close:browse} <span aria-hidden="true">{open?<X size={18} strokeWidth={1.8}/>:<Menu size={19} strokeWidth={1.8}/ >}</span></button>{open&&<nav id="ica-mobile-drawer" dir={rtl?'rtl':'ltr'} aria-label="Mobile navigation">{items.map(([url,name])=><a href={path(url)} key={url}>{name}</a>)}<a href={path('/contact')}>{contact}</a></nav>}</div>
 }
 export function Footer(){
  const {t,L,path}=useICA()
@@ -76,7 +80,7 @@ export function StoryCard({story,feature=false}:{story:ICAArticle;feature?:boole
  return <article className={'ica-story-card '+(feature?'ica-story-feature':'')}>
  <a href={path('/news/'+story.slug)} className="ica-story-link">
  <div className="ica-story-image">{story.image_url?<img src={story.image_url} alt="" loading="lazy"/>:<span className="ica-story-placeholder" aria-hidden="true">ICA <i>PRESS</i></span>}</div>
- <div className="ica-story-text"><div className="ica-story-meta"><span>{story.type.toUpperCase()}</span><time dateTime={story.published_at||undefined}>{story.published_at?formatLocalDate(story.published_at,lang):'ICA'}</time></div><h3 lang={story.lang}>{story.title}</h3><p lang={story.lang}>{story.excerpt}</p><span className="ica-story-read">{t.view} <span aria-hidden="true">↗</span></span></div>
+ <div className="ica-story-text"><div className="ica-story-meta"><span>{story.type.toUpperCase()}</span><time dateTime={story.published_at||undefined}>{story.published_at?formatLocalDate(story.published_at,lang):'ICA'}</time></div><h3 lang={story.lang}>{story.title}</h3><p lang={story.lang}>{story.excerpt}</p><span className="ica-story-read">{t.view} <NavRay/></span></div>
  </a></article>
 }
 export function EmptyEditorial({filter}:{filter?:string}){
@@ -96,14 +100,14 @@ export function Newsletter(){
   e.preventDefault();const form=e.currentTarget;const fd=new FormData(form);setState('pending')
   try{const r=await fetch('/api/ica',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'subscribe',email:fd.get('email'),lang,website:fd.get('website')})});const d=await r.json();setState(r.ok&&d.ok?'success':'error');if(d.ok)form.reset()}catch{setState('error')}
  }
- return <section className="ica-newsletter" aria-labelledby="ica-subscribe-title"><div className="ica-newsletter-art" aria-hidden="true"><span>ICA</span><i/></div><div className="ica-newsletter-copy"><h2 id="ica-subscribe-title">{t.subscribe}</h2><p>{t.subHelp}</p></div><form onSubmit={send} className="ica-newsletter-form"><label htmlFor="ica-email">{t.email}</label><div className="ica-newsletter-entry"><input type="email" name="email" id="ica-email" placeholder="reader@example.com" required maxLength={240}/><button type="submit" disabled={state==='pending'}>{state==='pending'?'…':t.join} <span aria-hidden="true">↗</span></button></div><input className="ica-trap" type="text" name="website" autoComplete="off" tabIndex={-1} aria-hidden="true"/><p aria-live="polite">{state==='success'?t.success:state==='error'?t.error:L('newsletterPrivacy')}</p></form></section>
+ return <section className="ica-newsletter" aria-labelledby="ica-subscribe-title"><div className="ica-newsletter-art" aria-hidden="true"><span>ICA</span><i/></div><div className="ica-newsletter-copy"><h2 id="ica-subscribe-title">{t.subscribe}</h2><p>{t.subHelp}</p></div><form onSubmit={send} className="ica-newsletter-form"><label htmlFor="ica-email">{t.email}</label><div className="ica-newsletter-entry"><input type="email" name="email" id="ica-email" placeholder="reader@example.com" required maxLength={240}/><button type="submit" disabled={state==='pending'}>{state==='pending'?'…':t.join} <NavRay/></button></div><input className="ica-trap" type="text" name="website" autoComplete="off" tabIndex={-1} aria-hidden="true"/><p aria-live="polite">{state==='success'?t.success:state==='error'?t.error:L('newsletterPrivacy')}</p></form></section>
 }
 export function Intro({label,title,description,image}:{label:string;title:string;description:string;image?:string}){
  return <div className={'ica-page-intro '+(image?'ica-page-intro-image':'')}><div><span className="ica-intro-label">{label}</span><h1>{title}</h1><p>{description}</p></div>{image&&<img src={image} alt="" />}</div>
 }
 export function MediaItems({media}:{media:ICAMedia[]}){
  const {path,L,lang}=useICA()
- return media.length?<div className="ica-media-grid">{media.map(m=><article key={m.id} className="ica-media-tile"><a href={m.url} target="_blank" rel="noreferrer"><div className="ica-media-poster">{m.poster_url?<img src={m.poster_url} alt="" loading="lazy"/>:<span className="ica-media-symbol" aria-hidden="true">▶</span>}<span className="ica-play-symbol" aria-hidden="true">▶</span></div><span className="ica-media-category">{m.kind.toUpperCase()} / {m.category}</span><h3 lang="auto">{m.title}</h3><p>{m.description}</p></a></article>)}</div>:<div className="ica-media-empty"><img src="/assets/ica-entertainment.png" alt="Recording studio with cameras and film production equipment"/><div><h3>{L('mediaArchive')}</h3><p>{L('mediaPending')}</p><a href={path('/contact')}>{L('suggestProduction')} ↗</a></div></div>
+ return media.length?<div className="ica-media-grid">{media.map(m=><article key={m.id} className="ica-media-tile"><a href={m.url} target="_blank" rel="noreferrer"><div className="ica-media-poster">{m.poster_url?<img src={m.poster_url} alt="" loading="lazy"/>:<span className="ica-media-symbol" aria-hidden="true"><Play size={25} fill="currentColor" strokeWidth={1.5}/></span>}<span className="ica-play-symbol" aria-hidden="true"><Play size={19} fill="currentColor" strokeWidth={1.5}/></span></div><span className="ica-media-category">{m.kind.toUpperCase()} / {m.category}</span><h3 lang="auto">{m.title}</h3><p>{m.description}</p></a></article>)}</div>:<div className="ica-media-empty"><img src="/assets/ica-entertainment.png" alt="Recording studio with cameras and film production equipment"/><div><h3>{L('mediaArchive')}</h3><p>{L('mediaPending')}</p><a href={path('/contact')}>{L('suggestProduction')} ↗</a></div></div>
 }
 export function ContactForm(){
  const {t,L}=useICA()
