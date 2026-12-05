@@ -1179,13 +1179,9 @@ body :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px so
 }
 
 
-/* Unified ICA iconography: crisp Lucide navigation glyphs, no text-arrow decoration. */
-.ica-nav-glyph{display:inline-block;flex:0 0 auto;vertical-align:-.16em;color:currentColor;transition:transform .18s ease}
-a:hover>.ica-nav-glyph,button:hover>.ica-nav-glyph{transform:translate(2px,-1px)}
-[dir="rtl"] .ica-nav-glyph{transform:scaleX(-1)}
-[dir="rtl"] a:hover>.ica-nav-glyph,[dir="rtl"] button:hover>.ica-nav-glyph{transform:scaleX(-1) translate(2px,-1px)}
-.ica-mobile-nav>button>svg{display:block;flex:0 0 auto}
-.ica-media-symbol svg,.ica-play-symbol svg{display:block}
-.ica-story-read,.ica-section-action,.ica-topic-card-bottom>a,.ica-topics-home-link{display:inline-flex;align-items:center;gap:8px}
-.ica-newsletter-entry button,.ica-contact-form>button{display:inline-flex;align-items:center;justify-content:center;gap:9px}
-@media(prefers-reduced-motion:reduce){.ica-nav-glyph{transition:none!important}}
+
+/* Minimal editorial navigation: rely on clear labels and spacing, not decorative glyphs. */
+.ica-mobile-nav>button{gap:0}
+.ica-story-read,.ica-section-action,.ica-topic-card-bottom>a,.ica-topics-home-link{gap:0}
+.ica-newsletter-entry button,.ica-contact-form>button{gap:0}
+.ica-media-symbol,.ica-play-symbol{display:none!important}
