@@ -1078,3 +1078,114 @@ body :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px so
  .ica-news-preview-track{animation:none;transform:none}
  .ica-news-preview-viewport{max-height:none;overflow-y:auto;mask-image:none}
 }
+
+
+/* ICA mobile card refinement: taller, lighter cards with near-edge gutters. */
+@media (max-width: 700px) {
+  .ica-content,
+  .ica-page-content {
+    padding-inline: 10px;
+  }
+
+  .ica-story-grid,
+  .ica-media-grid,
+  .ica-topics-home-grid {
+    gap: 28px;
+  }
+
+  .ica-story-card,
+  .ica-media-tile,
+  .ica-topic-card,
+  .ica-newsroom-top article,
+  .ica-values article {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ica-story-image {
+    aspect-ratio: 5 / 4;
+  }
+
+  .ica-story-feature .ica-story-image {
+    aspect-ratio: 5 / 4;
+  }
+
+  .ica-story-text {
+    padding: 20px 4px 24px;
+  }
+
+  .ica-story-text h3,
+  .ica-story-feature .ica-story-text h3 {
+    font-size: clamp(25px, 7vw, 31px);
+    line-height: 1.18;
+    margin-block: 13px 11px;
+  }
+
+  .ica-story-text p {
+    font-size: 14px;
+    line-height: 1.75;
+    margin-bottom: 22px;
+  }
+
+  .ica-media-poster {
+    aspect-ratio: 5 / 4;
+  }
+
+  .ica-media-tile {
+    padding-top: 14px;
+    padding-bottom: 8px;
+  }
+
+  .ica-media-tile h3 {
+    font-size: 24px;
+    line-height: 1.22;
+    margin-block: 12px;
+  }
+
+  .ica-topic-card {
+    min-height: 310px;
+    padding: 25px 19px 22px;
+  }
+
+  .ica-topic-card-top {
+    margin-bottom: 27px;
+  }
+
+  .ica-topic-card h3 {
+    font-size: clamp(23px, 6.5vw, 29px);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .ica-topic-card > p {
+    font-size: 14px;
+    line-height: 1.75;
+    margin-bottom: 34px;
+  }
+
+  .ica-topic-card-bottom {
+    padding-top: 18px;
+  }
+
+  .ica-newsroom-top article {
+    min-height: 245px;
+    padding: 28px 20px;
+  }
+
+  .ica-values article {
+    min-height: 235px;
+    padding: 20px 16px;
+  }
+}
+
+
+/* Unified ICA iconography: crisp Lucide navigation glyphs, no text-arrow decoration. */
+.ica-nav-glyph{display:inline-block;flex:0 0 auto;vertical-align:-.16em;color:currentColor;transition:transform .18s ease}
+a:hover>.ica-nav-glyph,button:hover>.ica-nav-glyph{transform:translate(2px,-1px)}
+[dir="rtl"] .ica-nav-glyph{transform:scaleX(-1)}
+[dir="rtl"] a:hover>.ica-nav-glyph,[dir="rtl"] button:hover>.ica-nav-glyph{transform:scaleX(-1) translate(2px,-1px)}
+.ica-mobile-nav>button>svg{display:block;flex:0 0 auto}
+.ica-media-symbol svg,.ica-play-symbol svg{display:block}
+.ica-story-read,.ica-section-action,.ica-topic-card-bottom>a,.ica-topics-home-link{display:inline-flex;align-items:center;gap:8px}
+.ica-newsletter-entry button,.ica-contact-form>button{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+@media(prefers-reduced-motion:reduce){.ica-nav-glyph{transition:none!important}}
