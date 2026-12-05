@@ -1,5 +1,5 @@
 import {useMemo,useState} from 'react'
-import {Shell,Newsletter,useICA} from './site'
+import {Shell,Newsletter,useICA,NavRay,NavNext} from './site'
 import {ICA_DESKS,deskBySlug} from '../../lib/ica-desks'
 import {deskName,deskDescription,formatLocalDate} from '../../lib/ica-i18n'
 import type {WireItem} from '../../lib/ica-wire.server'
@@ -48,7 +48,7 @@ export function WireHeadline({story,variation='regular',number=0}:{story:Story;v
     <h3 lang={story.language} dir="auto">{number>0&&variation==='compact'&&<span className="ica-wire-index">{String(number).padStart(2,'0')}</span>}{story.title}</h3>
     {story.kind==='external'&&lang!=='en'&&<span className="ica-source-language">{L('sourceLanguage')}</span>}
     {variation!=='compact'&&<p lang={story.summary?story.language:lang} dir="auto">{story.summary||L('originalNotice')}</p>}
-    <div className="ica-wire-story-foot"><span>{story.source}</span><strong>{story.kind==='external'?L('readOriginal')+' ↗':L('fullStory')+' ↗'}</strong></div>
+    <div className="ica-wire-story-foot"><span>{story.source}</span><strong>{story.kind==='external'?L('readOriginal'):L('fullStory')} <NavRay/></strong></div>
    </div>
   </a>
  </article>
@@ -61,7 +61,7 @@ export function LiveTicker({wire}:{wire:WireItem[]}){
   <a href={path('/desk/latest')} className="ica-ticker-key">{L('sourceWire')} <span aria-hidden="true">●</span></a>
   <div className="ica-ticker-scroll">{items.map(item=><a key={item.id} href={safeHref(item.source_url)} target="_blank" rel="noopener noreferrer">
    <span>{item.source_name}</span><span lang="en" dir="auto">{item.headline}</span></a>)}</div>
-  <a href={path('/desk/latest')} className="ica-ticker-more">{L('latestLabel')} ↗</a>
+  <a href={path('/desk/latest')} className="ica-ticker-more">{L('latestLabel')} <NavRay/></a>
  </aside>
 }
 export function PortalLead({articles,wire}:{articles:ICAArticle[];wire:WireItem[]}){
@@ -73,8 +73,8 @@ export function PortalLead({articles,wire}:{articles:ICAArticle[];wire:WireItem[
   {picks.length? <div className="ica-intl-hero-grid">
    <WireHeadline story={picks[0]} variation="lead"/>
    <div className="ica-intl-hero-secondary">{picks.slice(1,3).map(x=><WireHeadline story={x} key={x.id}/>)}</div>
-   <aside className="ica-intl-hero-side"><div className="ica-intl-side-title"><span>{L('newsList')}</span><a href={path('/desk/latest')}>{L('allLatest')} ↗</a></div><div className="ica-news-preview-viewport" role="region" aria-label={L('newsList')} tabIndex={0}><div className={'ica-news-preview-track '+(stories.length>2?'is-looping':'is-static')}>{stories.slice(1,9).map((s,i)=><WireHeadline key={s.id} story={s} variation="compact" number={i+1}/>)}{stories.length>2&&stories.slice(1,9).map((s,i)=><div key={`repeat-${s.id}`} aria-hidden="true" inert><WireHeadline story={s} variation="compact" number={i+1}/></div>)}</div></div><div className="ica-intl-hero-source-note">{L('sourceNote')}</div></aside>
-  </div> : <div className="ica-intl-empty"><div><strong>{L('connecting')}</strong><p>{L('connectingDetails')}</p></div><a href={path('/desk/latest')}>{L('viewWire')} ↗</a></div>}
+   <aside className="ica-intl-hero-side"><div className="ica-intl-side-title"><span>{L('newsList')}</span><a href={path('/desk/latest')}>{L('allLatest')} <NavRay/></a></div><div className="ica-news-preview-viewport" role="region" aria-label={L('newsList')} tabIndex={0}><div className={'ica-news-preview-track '+(stories.length>2?'is-looping':'is-static')}>{stories.slice(1,9).map((s,i)=><WireHeadline key={s.id} story={s} variation="compact" number={i+1}/>)}{stories.length>2&&stories.slice(1,9).map((s,i)=><div key={`repeat-${s.id}`} aria-hidden="true" inert><WireHeadline story={s} variation="compact" number={i+1}/></div>)}</div></div><div className="ica-intl-hero-source-note">{L('sourceNote')}</div></aside>
+  </div> : <div className="ica-intl-empty"><div><strong>{L('connecting')}</strong><p>{L('connectingDetails')}</p></div><a href={path('/desk/latest')}>{L('viewWire')} <NavRay/></a></div>}
  </section>
 }
 export function TrendingDesk({articles,wire}:{articles:ICAArticle[];wire:WireItem[]}){
@@ -83,7 +83,7 @@ export function TrendingDesk({articles,wire}:{articles:ICAArticle[];wire:WireIte
  const editorPicks=all.filter(x=>x.trending)
  const cards=[...editorPicks,...all.filter(x=>!x.trending)].slice(0,7)
  return <section className="ica-intl-trending" aria-labelledby="ica-trending-title">
-  <div className="ica-intl-trending-top"><div><span className="ica-intl-kicker">{L('curated')}</span><h2 id="ica-trending-title">{L('trendingFocus')}<span className="ica-intl-red-dot">.</span></h2></div><a href={path('/desk/trending')}>{L('exploreTrending')} ↗</a></div>
+  <div className="ica-intl-trending-top"><div><span className="ica-intl-kicker">{L('curated')}</span><h2 id="ica-trending-title">{L('trendingFocus')}<span className="ica-intl-red-dot">.</span></h2></div><a href={path('/desk/trending')}>{L('exploreTrending')} <NavRay/></a></div>
   <p className="ica-intl-explain">{L('trendingDisclaimer')}</p>
   {cards.length?<div className="ica-intl-trending-rail">{cards.map((s,i)=><a key={s.id} href={s.url} target={s.kind==='external'?'_blank':undefined} rel={s.kind==='external'?'noopener noreferrer':undefined} className="ica-trending-tile"><span className="ica-trending-number">{String(i+1).padStart(2,'0')}</span><span className="ica-trending-topic">{deskName(lang,s.region)} / {deskName(lang,s.desk)}</span><h3 lang={s.language} dir="auto">{s.title}</h3><div><span>{s.source}</span><span>{formatLocalDate(s.date,lang)}</span></div></a>)}</div>:<p className="ica-intl-placeholder">{L('noSourceYet')}</p>}
  </section>
@@ -92,15 +92,15 @@ export function SectionMosaic({articles,wire}:{articles:ICAArticle[];wire:WireIt
  const {path,L,lang}=useICA()
  const all=splitStories(articles,wire,path)
  return <section className="ica-intl-mosaic" aria-labelledby="ica-desks-title">
-  <div className="ica-intl-section-heading"><div><span className="ica-intl-kicker">{L('internationalRegional')}</span><h2 id="ica-desks-title">{L('acrossDesks')}<span className="ica-intl-red-dot">.</span></h2></div><a href={path('/desk/latest')}>{L('allCoverage')} ↗</a></div>
+  <div className="ica-intl-section-heading"><div><span className="ica-intl-kicker">{L('internationalRegional')}</span><h2 id="ica-desks-title">{L('acrossDesks')}<span className="ica-intl-red-dot">.</span></h2></div><a href={path('/desk/latest')}>{L('allCoverage')} <NavRay/></a></div>
   <div className="ica-intl-mosaic-grid">{primaryDeskKeys.map((key,index)=>{
    const desk=deskBySlug(key)
    const hits=all.filter(x=>desk?.region?x.region===desk.region:x.desk===desk?.desk).slice(0,4)
    return <section key={key} className={'ica-intl-desk-card ica-intl-desk-card-'+key}>
-    <div className="ica-intl-desk-header"><div><span>{String(index+1).padStart(2,'0')} / {L('deskLabel')}</span><h3>{deskName(lang,key)}</h3></div><a href={path('/desk/'+key)} aria-label={L('expand')+' '+deskName(lang,key)}>↗</a></div>
+    <div className="ica-intl-desk-header"><div><span>{String(index+1).padStart(2,'0')} / {L('deskLabel')}</span><h3>{deskName(lang,key)}</h3></div><a href={path('/desk/'+key)} aria-label={L('expand')+' '+deskName(lang,key)}><NavRay/></a></div>
     <p>{deskDescription(lang,key)}</p>
-    <div className="ica-intl-desk-list">{hits.length?hits.map(x=><a key={x.id} href={x.url} target={x.kind==='external'?'_blank':undefined} rel={x.kind==='external'?'noopener noreferrer':undefined}><strong lang={x.language} dir="auto">{x.title}</strong><span>{x.source} · {formatLocalDate(x.date,lang)} ↗</span></a>):<span className="ica-intl-desk-empty">{L('noDeskCoverage')}</span>}</div>
-    <a className="ica-intl-desk-footer" href={path('/desk/'+key)}>{L('openDesk')} {deskName(lang,key)} <span aria-hidden="true">→</span></a>
+    <div className="ica-intl-desk-list">{hits.length?hits.map(x=><a key={x.id} href={x.url} target={x.kind==='external'?'_blank':undefined} rel={x.kind==='external'?'noopener noreferrer':undefined}><strong lang={x.language} dir="auto">{x.title}</strong><span>{x.source} · {formatLocalDate(x.date,lang)} <NavRay/></span></a>):<span className="ica-intl-desk-empty">{L('noDeskCoverage')}</span>}</div>
+    <a className="ica-intl-desk-footer" href={path('/desk/'+key)}>{L('openDesk')} {deskName(lang,key)} <NavNext/></a>
    </section>
   })}</div>
  </section>
@@ -108,9 +108,9 @@ export function SectionMosaic({articles,wire}:{articles:ICAArticle[];wire:WireIt
 export function MarketSourceStrip(){
  const {path,L,lang}=useICA()
  return <section className="ica-intl-market-strip" aria-label={L('economicIntelligence')}>
-  <div><span>{L('economicIntelligence')}</span><h2>{L('marketsContext')}</h2><p>{L('marketsDetails')}</p><a href={path('/desk/markets')}>{L('visitMarkets')} ↗</a></div>
+  <div><span>{L('economicIntelligence')}</span><h2>{L('marketsContext')}</h2><p>{L('marketsDetails')}</p><a href={path('/desk/markets')}>{L('visitMarkets')} <NavRay/></a></div>
   <div className="ica-intl-market-resources">
-   {[sourceCatalog[1],sourceCatalog[2],sourceCatalog[3],sourceCatalog[6]].map(s=><a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer"><span>{deskName(lang,s.categoryDesk)}</span><strong>{s.name}</strong><small>{L('officialData')} ↗</small></a>)}
+   {[sourceCatalog[1],sourceCatalog[2],sourceCatalog[3],sourceCatalog[6]].map(s=><a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer"><span>{deskName(lang,s.categoryDesk)}</span><strong>{s.name}</strong><small>{L('officialData')} <NavRay/></small></a>)}
   </div>
  </section>
 }
@@ -156,14 +156,14 @@ export function DeskPage({desk,wire,articles,refreshedAt}:{desk:string;wire:Wire
   {desk==='bilateral'&&<section className="ica-desk-verify" aria-labelledby="ica-bilateral-briefing-title">
    <span>{b.label}</span><h2 id="ica-bilateral-briefing-title">{b.title}</h2><p>{b.intro}</p>
    <h3>{b.weekly}</h3>
-   {weekly?<p><a href={path('/news/'+weekly.slug)}>{weekly.title} · {formatLocalDate(weekly.published_at||'',lang)} ↗</a></p>:
-    <p>{b.awaiting} <a href={path('/newsroom')}>ICA Newsroom ↗</a></p>}
+   {weekly?<p><a href={path('/news/'+weekly.slug)}>{weekly.title} · {formatLocalDate(weekly.published_at||'',lang)} <NavRay/></a></p>:
+    <p>{b.awaiting} <a href={path('/newsroom')}>ICA Newsroom <NavRay/></a></p>}
    <h3>{b.topics}</h3><p>{b.topicsText}</p>
    <div className="ica-desk-controls"><div role="group" aria-label={b.topics}>
     {b.topicNames.map((name,i)=><button key={b.keywords[i]} type="button" onClick={()=>{setActive('all');setSearch(b.keywords[i])}}>{name}</button>)}
    </div></div>
    <h3>{b.official}</h3><p>{b.officialText}</p>
-   <p><a href="https://ccc-iraq-cultural-centre.vercel.app/summit" target="_blank" rel="noopener noreferrer">{b.officialLink} ↗</a> · <a href={path('/newsroom#how-we-report')}>{b.policy} ↗</a></p>
+   <p><a href="https://ccc-iraq-cultural-centre.vercel.app/summit" target="_blank" rel="noopener noreferrer">{b.officialLink} <NavRay/></a> · <a href={path('/newsroom#how-we-report')}>{b.policy} <NavRay/></a></p>
   </section>}
   <div className="ica-desk-filter-header"><div><h2>{L('coverageSources')}</h2><p>{L('originalLinks')}</p></div><button type="button" onClick={()=>void sync()} disabled={syncing}>{syncing?L('checkingFeeds'):L('refreshHeadlines')+' ↻'}</button></div>
   {error&&<p className="ica-intl-error" role="status">{error}</p>}
@@ -172,7 +172,7 @@ export function DeskPage({desk,wire,articles,refreshedAt}:{desk:string;wire:Wire
    </div><label><span className="sr-only">{L('searchDesk')}</span><input type="search" placeholder={L('searchDesk')} value={search} onChange={e=>setSearch(e.target.value)}/></label>
   </div>
   <p className="ica-desk-results-count" role="status">{filtered.length} {filtered.length===1?L('result'):L('results')} · {deskName(lang,current.slug)}</p>
-  {filtered.length?<div className="ica-desk-story-grid">{filtered.map(x=><WireHeadline story={x} key={x.id}/>)}</div>:<div className="ica-intl-empty"><div><strong>{L('noMatching')}</strong><p>{L('noMatchingDescription')}</p></div><a href={path('/topics')}>{L('browseTopics')} ↗</a></div>}
+  {filtered.length?<div className="ica-desk-story-grid">{filtered.map(x=><WireHeadline story={x} key={x.id}/>)}</div>:<div className="ica-intl-empty"><div><strong>{L('noMatching')}</strong><p>{L('noMatchingDescription')}</p></div><a href={path('/topics')}>{L('browseTopics')} <NavRay/></a></div>}
   <div className="ica-desk-verify"><span>{L('editorialPolicy')}</span><p>{L('policyDetails')}</p></div>
   <section className="ica-intl-source-directory"><div><h2>{L('sourceDirectory')}</h2><p>{L('sourceDirectoryDetails')}</p></div><div>{sourceCatalog.map(s=><a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer"><span>{deskName(lang,s.categoryDesk)}</span><strong>{s.name}</strong><span aria-hidden="true">↗</span></a>)}</div></section>
   <Newsletter/>
