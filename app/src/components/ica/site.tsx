@@ -1,5 +1,4 @@
 import {useLocation} from '@tanstack/react-router'
-import {ArrowLeft,ArrowRight,ArrowUpRight,Menu,Play,X} from 'lucide-react'
 import {useState,useEffect,type FormEvent,type ReactNode} from 'react'
 import type {ICAArticle,ICAMedia} from '../../lib/ica.server'
 import {ICA_DESKS} from '../../lib/ica-desks'
@@ -26,9 +25,9 @@ export function useICA(){
  }
  return {lang,t:labels[lang],L:getI18n(lang),rtl:rtlLanguage(lang),path}
 }
-export function NavRay(){return <ArrowUpRight className="ica-nav-glyph" aria-hidden="true" size={14} strokeWidth={1.9}/>}
-export function NavNext(){return <ArrowRight className="ica-nav-glyph" aria-hidden="true" size={14} strokeWidth={1.9}/>}
-export function NavBack(){return <ArrowLeft className="ica-nav-glyph" aria-hidden="true" size={14} strokeWidth={1.9}/>}
+export function NavRay(){return null}
+export function NavNext(){return null}
+export function NavBack(){return null}
 export function Brand({inverse=false}:{inverse?:boolean}){
  const {path}=useICA()
  return <a className={'ica-brand '+(inverse?'ica-brand-inverse':'')} href={path('/')} aria-label="Iraqi-Chinese Agency home">
@@ -56,7 +55,7 @@ export function Header(){
 }
 function MobileNavigation({items,rtl,path,close,browse,contact}:{items:string[][];rtl:boolean;path:(p:string)=>string;close:string;browse:string;contact:string}){
  const [open,setOpen]=useState(false)
- return <div className="ica-mobile-nav"><button type="button" aria-expanded={open} aria-controls="ica-mobile-drawer" onClick={()=>setOpen(!open)}>{open?close:browse} <span aria-hidden="true">{open?<X size={18} strokeWidth={1.8}/>:<Menu size={19} strokeWidth={1.8}/>}</span></button>{open&&<nav id="ica-mobile-drawer" dir={rtl?'rtl':'ltr'} aria-label="Mobile navigation">{items.map(([url,name])=><a href={path(url)} key={url}>{name}</a>)}<a href={path('/contact')}>{contact}</a></nav>}</div>
+ return <div className="ica-mobile-nav"><button type="button" aria-expanded={open} aria-controls="ica-mobile-drawer" onClick={()=>setOpen(!open)}>{open?close:browse}</button>{open&&<nav id="ica-mobile-drawer" dir={rtl?'rtl':'ltr'} aria-label="Mobile navigation">{items.map(([url,name])=><a href={path(url)} key={url}>{name}</a>)}<a href={path('/contact')}>{contact}</a></nav>}</div>
 }
 export function Footer(){
  const {t,L,path}=useICA()
@@ -107,7 +106,7 @@ export function Intro({label,title,description,image}:{label:string;title:string
 }
 export function MediaItems({media}:{media:ICAMedia[]}){
  const {path,L,lang}=useICA()
- return media.length?<div className="ica-media-grid">{media.map(m=><article key={m.id} className="ica-media-tile"><a href={m.url} target="_blank" rel="noreferrer"><div className="ica-media-poster">{m.poster_url?<img src={m.poster_url} alt="" loading="lazy"/>:<span className="ica-media-symbol" aria-hidden="true"><Play size={25} fill="currentColor" strokeWidth={1.5}/></span>}<span className="ica-play-symbol" aria-hidden="true"><Play size={19} fill="currentColor" strokeWidth={1.5}/></span></div><span className="ica-media-category">{m.kind.toUpperCase()} / {m.category}</span><h3 lang="auto">{m.title}</h3><p>{m.description}</p></a></article>)}</div>:<div className="ica-media-empty"><img src="/assets/ica-entertainment.png" alt="Recording studio with cameras and film production equipment"/><div><h3>{L('mediaArchive')}</h3><p>{L('mediaPending')}</p><a href={path('/contact')}>{L('suggestProduction')} <NavRay/></a></div></div>
+ return media.length?<div className="ica-media-grid">{media.map(m=><article key={m.id} className="ica-media-tile"><a href={m.url} target="_blank" rel="noreferrer"><div className="ica-media-poster">{m.poster_url?<img src={m.poster_url} alt="" loading="lazy"/>:<span className="ica-media-symbol" aria-hidden="true"/>}</div><span className="ica-media-category">{m.kind.toUpperCase()} / {m.category}</span><h3 lang="auto">{m.title}</h3><p>{m.description}</p></a></article>)}</div>:<div className="ica-media-empty"><img src="/assets/ica-entertainment.png" alt="Recording studio with cameras and film production equipment"/><div><h3>{L('mediaArchive')}</h3><p>{L('mediaPending')}</p><a href={path('/contact')}>{L('suggestProduction')} <NavRay/></a></div></div>
 }
 export function ContactForm(){
  const {t,L}=useICA()
