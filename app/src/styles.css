@@ -1221,3 +1221,45 @@ body :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px so
 .ica-intl-hero-side .ica-intl-hero-source-note{
   opacity:.9;
 }
+
+
+/* ICA mobile viewport utilisation v2: consistent near-edge content width across public routes. */
+@media (max-width: 700px) {
+  .ica-site main .ica-content,
+  .ica-site main .ica-page-content {
+    width:100%;
+    max-width:none;
+    margin-inline:0;
+    padding-inline:8px!important;
+  }
+  .ica-site main .ica-story-grid,
+  .ica-site main .ica-media-grid,
+  .ica-site main .ica-topics-home-grid,
+  .ica-site main .ica-newsroom-top,
+  .ica-site main .ica-desk-story-grid,
+  .ica-site main .ica-intl-mosaic-grid {
+    width:100%;
+    max-width:none;
+    margin-inline:0;
+    column-gap:12px;
+  }
+  .ica-site main .ica-story-card,
+  .ica-site main .ica-media-tile,
+  .ica-site main .ica-topic-card,
+  .ica-site main .ica-newsroom-top article,
+  .ica-site main .ica-values article {
+    min-width:0;
+    max-width:none;
+  }
+  .ica-site main .ica-intl-market-strip,
+  .ica-site main .ica-desk-intro,
+  .ica-site main .ica-intl-hero-side,
+  .ica-site main .ica-intl-source-directory {
+    margin-inline:0;
+    max-width:none;
+  }
+}
+@media (max-width: 390px) {
+  .ica-site main .ica-content,
+  .ica-site main .ica-page-content {padding-inline:6px!important}
+}
