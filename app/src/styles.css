@@ -1185,3 +1185,39 @@ body :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px so
 .ica-story-read,.ica-section-action,.ica-topic-card-bottom>a,.ica-topics-home-link{gap:0}
 .ica-newsletter-entry button,.ica-contact-form>button{gap:0}
 .ica-media-symbol,.ica-play-symbol{display:none!important}
+
+
+/* ICA news list: solid cherry-red panel with crisp white editorial typography. */
+.ica-intl-hero-side{
+  background:var(--ica-red);
+  color:#fff;
+  border:0;
+}
+.ica-intl-hero-side .ica-intl-side-title{
+  color:#fff;
+  border-bottom-color:rgba(255,255,255,.32);
+}
+.ica-intl-hero-side .ica-intl-side-title>a,
+.ica-intl-hero-side .ica-wire-story-meta,
+.ica-intl-hero-side .ica-wire-story-meta span:first-child,
+.ica-intl-hero-side .ica-wire-section,
+.ica-intl-hero-side .ica-wire-index,
+.ica-intl-hero-side .ica-wire-story-foot,
+.ica-intl-hero-side .ica-wire-story-foot>strong,
+.ica-intl-hero-side .ica-intl-hero-source-note{
+  color:rgba(255,255,255,.82);
+}
+.ica-intl-hero-side .ica-wire-story{
+  border-bottom-color:rgba(255,255,255,.24);
+}
+.ica-intl-hero-side .ica-wire-story h3,
+.ica-intl-hero-side .ica-wire-story p{
+  color:#fff;
+}
+.ica-intl-hero-side .ica-wire-story a:hover h3{
+  color:#fff;
+  opacity:.82;
+}
+.ica-intl-hero-side .ica-intl-hero-source-note{
+  opacity:.9;
+}
