@@ -174,7 +174,7 @@ export function DeskPage({desk,wire,articles,refreshedAt}:{desk:string;wire:Wire
   <p className="ica-desk-results-count" role="status">{filtered.length} {filtered.length===1?L('result'):L('results')} · {deskName(lang,current.slug)}</p>
   {filtered.length?<div className="ica-desk-story-grid">{filtered.map(x=><WireHeadline story={x} key={x.id}/>)}</div>:<div className="ica-intl-empty"><div><strong>{L('noMatching')}</strong><p>{L('noMatchingDescription')}</p></div><a href={path('/topics')}>{L('browseTopics')} <NavRay/></a></div>}
   <div className="ica-desk-verify"><span>{L('editorialPolicy')}</span><p>{L('policyDetails')}</p></div>
-  <section className="ica-intl-source-directory"><div><h2>{L('sourceDirectory')}</h2><p>{L('sourceDirectoryDetails')}</p></div><div>{sourceCatalog.map(s=><a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer"><span>{deskName(lang,s.categoryDesk)}</span><strong>{s.name}</strong><span aria-hidden="true">↗</span></a>)}</div></section>
+  <section className="ica-intl-source-directory"><div><h2>{L('sourceDirectory')}</h2><p>{L('sourceDirectoryDetails')}</p></div><div>{sourceCatalog.map(s=><a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer"><span>{deskName(lang,s.categoryDesk)}</span><strong>{s.name}</strong><NavRay/></a>)}</div></section>
   <Newsletter/>
  </main></Shell>
 }
